@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Password-generator</title>
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+    integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+    crossorigin="anonymous"
+    referrerpolicy="no-referrer"
+  />
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>Generate a <br><span>Random Password</span></h1>
+
+    <div class="display">
+      <input type="text" id="password" placeholder="Password" readonly>
+      <i
+        id="copyIcon"
+        class="fa-solid fa-copy"
+        style="
+          width: 30px;
+          height: 30px;
+          font-size: 24px;
+          color: #019f55;
+          cursor: pointer;
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          transition: 0.3s;
+        "
+      ></i>
+    </div>
+
+    <button id="generateBtn">
+      <i
+        class="fa-solid fa-wand-magic-sparkles"
+        style="width: 28px; margin-right: 10px; font-size: 22px;"
+      ></i>
+      Generate Password
+    </button>
+  </div>
+
+  <script>
+    const passwordBox = document.getElementById("password");
+    const copyIcon = document.getElementById("copyIcon");
+    const generateBtn = document.getElementById("generateBtn");
+
+    const upperCase = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+    const lowerCase = "abcdefghijklmnopqrstuvwxyz";
+    const number = "0123456789";
+    const symbol = "!@#$%^&*()_+{}[]";
+
+    const allChars = upperCase + lowerCase + number + symbol;
+    const length = 12;
+
+    // 🔹 Function to create a random password
+    function createPassword() {
+      let password = "";
+      password += upperCase[Math.floor(Math.random() * upperCase.length)];
+      password += lowerCase[Math.floor(Math.random() * lowerCase.length)];
+      password += number[Math.floor(Math.random() * number.length)];
+      password += symbol[Math.floor(Math.random() * symbol.length)];
+
+      while (password.length < length) {
+        password += allChars[Math.floor(Math.random() * allChars.length)];
+      }
+
+      passwordBox.value = password;
+    }
+
+    // 🔹 Function to copy password to clipboard
+    function copyPassword() {
+      if (passwordBox.value === "") {
+        alert("Generate a password first!");
+        return;
+      }
+
+      navigator.clipboard.writeText(passwordBox.value);
+      copyIcon.style.color = "#00ff7f";
+      setTimeout(() => (copyIcon.style.color = "#019f55"), 800);
+    }
+
+    // Event listeners
+    generateBtn.addEventListener("click", createPassword);
+    copyIcon.addEventListener("click", copyPassword);
+  </script>
+</body>
+</html>
